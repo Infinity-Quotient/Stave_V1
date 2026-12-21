@@ -1,4 +1,4 @@
-# Wyrd V1
+# Stave V1
 
 A text adventure in a world run by a System. You type what you do, and the story answers. You grow stronger by the System's rules, and nothing about where it goes is fixed.
 
