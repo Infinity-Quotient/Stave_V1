@@ -109,7 +109,7 @@ Every world is made fresh. The narrator doesn't use characters, places, or names
 
 ## Running it
 
-Wyrd runs as a Claude artifact. The narrator calls Claude through `window.claude.use('sample')`, and saves use `db` and `user`. Publish this folder as an artifact and declare three capabilities: `sample` (writing the story), `db` (private saves), and `user` (whose saves are whose). These are artifact settings, not files: tell Claude to declare them when you ask it to publish the folder.
+Stave runs as a Claude artifact. The narrator calls Claude through `window.claude.use('sample')`, and saves use `db` and `user`. Publish this folder as an artifact and declare three capabilities: `sample` (writing the story), `db` (private saves), and `user` (whose saves are whose). These are artifact settings, not files: tell Claude to declare them when you ask it to publish the folder.
 
 Outside Claude, the page and saves load but no story is written. To run it elsewhere, replace the `sample(...)` call in `turn()` in `app.js` and in `improvise()` in `combat.js` with calls to your own backend that proxies the Claude API. Never put an API key in the page.
 
