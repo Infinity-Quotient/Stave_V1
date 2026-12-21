@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wyrd</title>
+<title>Stave</title>
 <meta name="claude:search" content="A text-adventure LitRPG in a calm night-blue reading layout, styled after a LitRPG System window. Build your own world from a starting point, type what your character does, and Claude narrates each turn while the System status sits beside the story. Also: System apocalypse text game, progression fantasy interactive fiction, choose-your-own-adventure.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,800;1,7..72,400&family=Kalam:wght@400;700&display=swap">
 <style>
@@ -56,21 +56,34 @@ ul.clues li{padding-left:12px;border-left:2px solid var(--rule)}
 ul.kit{list-style:none;padding:0;margin:2px 0 6px}ul.kit li{margin:3px 0;font-size:15px;line-height:1.3}.box h4{margin:8px 0 0;font-size:14px;color:var(--dim)}
 </style></head><body>
 <style>
-#home{height:100%;overflow-y:auto;padding:48px max(6vw,18px) 40px}#home>.hw{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}@media(max-width:820px){#home>.hw{grid-template-columns:minmax(0,1fr);gap:20px}}
-.contents{border-left:1px solid var(--rule);padding-left:28px}@media(max-width:820px){.contents{border:0;padding:0}}.contents ol{list-style:none;padding:0;margin:0}.contents li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:7px 0;border-bottom:1px dotted var(--rule)}.contents li{cursor:pointer}.contents li:hover span{color:var(--red)}.contents li span{font-weight:600}.contents li i{grid-column:1;color:var(--dim);font-size:14.5px}.dim2{color:var(--dim);font-size:14.5px;font-style:italic}
+#home{height:100%;overflow-y:auto}
+/* First screen is the cover: only the title and the way in. Everything else waits below the fold. */
+.cover{min-height:100%;display:grid;place-content:center;justify-items:center;gap:36px;padding:40px 18px;text-align:center}
+.cover h1{font-size:clamp(72px,16vw,160px);letter-spacing:-.02em;line-height:1.15;padding-bottom:.08em}
+.cover .go{font-size:20px;padding:12px 30px;min-height:54px}
+.more{max-width:68ch;margin:0 auto;padding:44px max(6vw,18px) 48px;border-top:1px solid var(--rule)}
+#pick{height:100%;overflow-y:auto;padding:28px max(5vw,18px) 60px}.pk{max-width:1100px;margin:0 auto}
+.pk h1{font-size:clamp(40px,6vw,64px);margin:18px 0 6px}.pk .lead{color:var(--dim);font-size:19px;margin:0 0 26px;max-width:60ch}
+.pk h2{font-size:22px;margin:30px 0 10px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pk-grid button{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:4px 24px;align-items:baseline;width:100%;text-align:left;padding:14px 16px;min-height:0;background:var(--paper2);border-radius:4px}
+@media(max-width:640px){.pk-grid button{grid-template-columns:minmax(0,1fr)}}
+.pk-grid button:hover{border-color:var(--red);background:var(--paper2)}.pk-grid b{font-size:20px;line-height:1.2}.pk-grid small{color:var(--dim);font-size:15.5px;line-height:1.45;font-style:italic}
 #readme{height:100%;overflow-y:auto;padding:28px max(5vw,18px) 60px}#readme .rd{max-width:68ch;margin:auto}#readme .md h1{font-size:clamp(26px,4vw,34px);margin:30px 0 8px}#readme .md h1:first-of-type{font-size:clamp(42px,8vw,64px);margin-top:6px}#readme .md p,#readme .md li{font-size:17px;line-height:1.55}#readme .md table{font-size:15.5px;margin:6px 0 10px}#readme .md td:first-child{font-weight:600;white-space:nowrap;padding-right:12px}
 .lnk{border:0;background:none;padding:0;min-height:0;font:inherit;font-style:normal;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#home h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.02em}#home .by{color:var(--dim);margin:4px 0 30px;font-style:italic}
+#home .by{color:var(--dim);margin:0 0 30px;font-style:italic;font-size:19px}
 #home h2{font-size:22px;margin:8px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
 #saves .bm{display:flex;align-items:baseline;gap:12px;border-bottom:1px dotted var(--rule);padding:4px 0}
 #saves .bm button{border:0;padding:6px 0;text-align:left;flex:1;background:none}#saves .bm button:hover{color:var(--red)}#saves .bm small{color:var(--dim);font-style:italic}#saves .bm .x{flex:none;font-size:14px;color:var(--dim)}
-#home .empty{color:var(--dim);font-style:italic}#newB{margin-top:18px}
+#home .empty{color:var(--dim);font-style:italic}
 #home footer{margin-top:36px;color:var(--dim);font-size:14.5px;border-top:1px solid var(--rule);padding-top:10px}
 </style>
+<main id="pick" hidden><div class="pk"><p><button type="button" id="pkBack">Back</button></p><h1>Before you begin</h1><p class="lead">Where does your story start? Pick a starting point to edit, or write your own.</p><div id="pkList"></div></div></main>
 <main id="readme" hidden><div class="rd"><p><button type="button" id="rdBack">Back</button></p><div id="rdBody" class="md"></div></div></main>
-<main id="home"><div class="hw"><div><h1>Wyrd</h1><p class="by">A game you read, and write back to. You say what you do; the story answers. <button type="button" class="lnk" id="howB">How to play</button></p>
-<h2>Bookmarks</h2><div id="saves"></div><button class="go" id="newB">Open a new book</button>
-<footer>Every turn is written by Claude as you play, and counts against your own Claude plan like a normal message. Your games are saved to your account; nobody else can see them.</footer></div><section class="contents" aria-label="Starting points"><h2>Starting points</h2><ol id="toc"></ol><p class="dim2">Pick one to start from. You can change every word before the first page.</p></section></div></main>
+<main id="home"><section class="cover"><h1>Stave</h1><button class="go" id="newB">Open a new book</button></section>
+<div class="more"><p class="by">A game you read, and write back to. You say what you do; the story answers. <button type="button" class="lnk" id="howB">How to play</button></p>
+<h2>Bookmarks</h2><div id="saves"></div>
+<footer>Every turn is written by Claude as you play, and counts against your own Claude plan like a normal message. Your games are saved to your account; nobody else can see them.</footer></div></main>
 <style>
 #game{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px}
 #main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}

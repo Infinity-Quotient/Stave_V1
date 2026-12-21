@@ -1,8 +1,8 @@
-# Stave V1
+# Stave
 
 A text adventure in a world run by a System. You type what you do, and the story answers. You grow stronger by the System's rules, and nothing about where it goes is fixed.
 
-The name comes from the old Norse and English word for fate: the threads the Norns spin under the world tree. Your choices are threads too. The story has a plan for you, and you will tear it up.
+A stave is two things: a verse of a story, and the wooden staff the old Norse carved their runes on. Every turn you play adds a line to yours. The story has a plan for you, and you will tear it up.
 
 # Starting a book
 
